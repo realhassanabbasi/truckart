@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruckArt — Pakistani truck art, as a design system your AI agent can read</title>
+<meta name="description" content="Phool-patti palette, panel frames, jhalar borders and motifs as DESIGN.md + CSS + SVG. Three intensity levels, pre-checked contrast.">
+<style>
+/* TruckArt v0.1.0 — Pakistani truck art (phool-patti) design tokens + utilities.
+   Zero dependencies. MIT. System: DESIGN.md. Skill: SKILL.md.
+   Default intensity: accent-only. Ornament never behind body text. */
+
+:root {
+  /* Palette */
+  --ta-emerald: #046A38;
+  --ta-emerald-deep: #033D22;
+  --ta-cobalt: #1B3FA0;
+  --ta-cobalt-deep: #122A6B;
+  --ta-marigold: #F5A800;
+  --ta-marigold-soft: #FFC94D;
+  --ta-crimson: #C1272D;
+  --ta-turquoise: #0E7C86;
+  --ta-rose: #D6336C;
+  --ta-ivory: #FFF6E0;
+  --ta-cream: #FBEFD2;
+  --ta-ink: #1E1A14;
+  --ta-mirror: #D9E2EC;
+
+  /* Type */
+  --ta-font-display: "Archivo Black", "Bebas Neue", "Arial Narrow Bold", sans-serif;
+  --ta-font-body: "Inter", "Public Sans", system-ui, sans-serif;
+
+  /* Frame system */
+  --ta-frame: 3px;
+  --ta-frame-thin: 2px;
+  --ta-radius: 4px;
+  --ta-space: 8px;
+}
+
+/* ---------- Grounds (pre-checked text pairs only, DESIGN.md §4) ---------- */
+.ta-ground-ivory   { background: var(--ta-ivory);        color: var(--ta-ink); }
+.ta-ground-cream   { background: var(--ta-cream);        color: var(--ta-ink); }
+.ta-ground-emerald { background: var(--ta-emerald);      color: var(--ta-ivory); }
+.ta-ground-deep    { background: var(--ta-emerald-deep); color: var(--ta-ivory); }
+.ta-ground-cobalt  { background: var(--ta-cobalt);       color: var(--ta-ivory); }
+.ta-ground-cobalt-deep { background: var(--ta-cobalt-deep); color: var(--ta-ivory); }
+.ta-ground-marigold { background: var(--ta-marigold);    color: var(--ta-ink); }
+.ta-ground-crimson { background: var(--ta-crimson);      color: var(--ta-ivory); }
+.ta-ground-turquoise { background: var(--ta-turquoise);  color: var(--ta-ivory); }
+
+/* ---------- Panel: the truck-side unit ---------- */
+.ta-panel {
+  border: var(--ta-frame) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  padding: calc(var(--ta-space) * 4);
+  position: relative;
+}
+.ta-panel--framed { box-shadow: inset 0 0 0 2px var(--ta-mirror), inset 0 0 0 8px transparent; }
+.ta-panel--emerald { border-color: var(--ta-emerald-deep); }
+.ta-panel--cobalt  { border-color: var(--ta-cobalt-deep); }
+.ta-panel--marigold { border-color: var(--ta-crimson); }
+
+/* ---------- Jhalar fringe border (one edge per panel) ---------- */
+.ta-jhalar {
+  height: 18px;
+  background:
+    radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-crimson) 13px);
+  background-size: 20px 18px;
+  background-repeat: repeat-x;
+}
+.ta-jhalar--emerald { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-emerald) 13px); }
+.ta-jhalar--cobalt  { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-cobalt) 13px); }
+.ta-jhalar--marigold { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-marigold) 13px); }
+.ta-jhalar--flip { transform: scaleY(-1); }
+
+/* Stripe border: painted banding */
+.ta-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ta-crimson) 0 24px,
+    var(--ta-marigold) 24px 48px,
+    var(--ta-emerald) 48px 72px,
+    var(--ta-cobalt) 72px 96px
+  );
+}
+
+/* ---------- Typography ---------- */
+.ta-display {
+  font-family: var(--ta-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+.ta-sign { text-shadow: 2px 2px 0 var(--ta-crimson); }
+.ta-sign--cobalt { text-shadow: 2px 2px 0 var(--ta-cobalt-deep); }
+.ta-body { font-family: var(--ta-font-body); font-size: 16px; line-height: 1.6; }
+.ta-display-accent { color: var(--ta-marigold-soft); } /* deep grounds only */
+
+/* ---------- Buttons & badges ---------- */
+.ta-btn {
+  display: inline-block;
+  font-family: var(--ta-font-body);
+  font-weight: 700;
+  padding: 12px 22px;
+  border: var(--ta-frame-thin) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ta-btn--emerald { background: var(--ta-emerald); color: var(--ta-ivory); border-color: var(--ta-emerald-deep); }
+.ta-btn--cobalt  { background: var(--ta-cobalt);  color: var(--ta-ivory); border-color: var(--ta-cobalt-deep); }
+
+.ta-badge {
+  display: inline-block;
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  border: var(--ta-frame-thin) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  padding: 2px 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Medallion: circular stamp for price / rating / since */
+.ta-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  border: var(--ta-frame) solid var(--ta-crimson);
+  outline: 2px dashed var(--ta-crimson);
+  outline-offset: -10px;
+  font-family: var(--ta-font-display);
+  text-transform: uppercase;
+  line-height: 1.1;
+  padding: 12px;
+}
+
+/* ---------- Cards & dividers ---------- */
+.ta-card {
+  background: var(--ta-cream);
+  color: var(--ta-ink);
+  border: var(--ta-frame-thin) solid var(--ta-emerald-deep);
+  border-radius: var(--ta-radius);
+  padding: calc(var(--ta-space) * 3);
+}
+/* Mirror-mosaic edge strip */
+.ta-mosaic-edge {
+  border-top: 12px solid transparent;
+  border-image: repeating-linear-gradient(
+    45deg,
+    var(--ta-mirror) 0 8px,
+    var(--ta-turquoise) 8px 16px,
+    var(--ta-cobalt) 16px 24px,
+    var(--ta-marigold) 24px 32px
+  ) 12;
+}
+
+.ta-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: calc(var(--ta-space) * 4) 0;
+}
+.ta-divider::before,
+.ta-divider::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: var(--ta-crimson);
+  box-shadow: 0 5px 0 var(--ta-marigold);
+}
+.ta-divider img, .ta-divider svg { width: 40px; height: 40px; flex: none; }
+
+/* ---------- Layout helpers ---------- */
+.ta-grid { display: grid; gap: calc(var(--ta-space) * 3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .ta-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ta-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ta-center { text-align: center; }
+
+* { box-sizing: border-box; }
+body { margin:0; font-family:var(--ta-font-body); background:var(--ta-ivory); color:var(--ta-ink); line-height:1.6; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 16px 64px; }
+section { margin-top:40px; }
+h1 { font-size:clamp(34px,7vw,64px); margin:8px 0; }
+h2 { font-size:clamp(24px,4.5vw,36px); margin:0 0 8px; }
+.lede { font-size:18px; max-width:65ch; }
+.hero { margin-top:24px; text-align:center; }
+.hero .motif { width:150px; max-width:60vw; margin:0 auto; }
+.hero .motif svg { width:100%; height:auto; display:block; }
+.fringe svg { width:100%; height:auto; display:block; }
+.switcher { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.switcher button { font:inherit; font-weight:700; padding:10px 16px; border:2px solid var(--ta-ink); border-radius:4px; background:var(--ta-cream); color:var(--ta-ink); cursor:pointer; }
+.switcher button[aria-pressed="true"] { background:var(--ta-marigold); }
+/* intensity demo */
+#demo { transition:none; }
+#demo .demo-panel { padding:28px; border-radius:4px; }
+#demo[data-level="accent-only"] .demo-panel { background:var(--ta-ivory); color:var(--ta-ink); border:2px solid var(--ta-emerald-deep); }
+#demo[data-level="modern-desi"] .demo-panel { background:var(--ta-emerald); color:var(--ta-ivory); border:3px solid var(--ta-emerald-deep); }
+#demo[data-level="full-truck"] .demo-panel { background:var(--ta-cobalt-deep); color:var(--ta-ivory); border:3px solid var(--ta-marigold); }
+#demo .extra { display:none; }
+#demo[data-level="modern-desi"] .extra-mid, #demo[data-level="full-truck"] .extra { display:block; }
+#demo .demo-motif { width:90px; }
+#demo .demo-motif svg { width:100%; height:auto; }
+/* before/after */
+.ba { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+@media (min-width:760px) { .ba { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.slop { background:#fff; color:#111; border:1px solid #e5e7eb; border-radius:16px; padding:32px; font-family:Inter,system-ui,sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.slop h3 { font-size:28px; margin:0 0 8px; letter-spacing:-.02em; }
+.slop p { color:#6b7280; }
+.slop .cta { display:inline-block; background:linear-gradient(90deg,#3b82f6,#8b5cf6); color:#fff; padding:12px 24px; border-radius:999px; text-decoration:none; font-weight:600; }
+.tag { display:inline-block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+/* palette */
+.swatches { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); }
+.swatch { font:inherit; text-align:left; background:var(--ta-cream); color:var(--ta-ink); border:2px solid var(--ta-emerald-deep); border-radius:4px; padding:10px; cursor:pointer; display:grid; gap:4px; }
+.swatch .chip { height:44px; border:2px solid var(--ta-ink); border-radius:4px; }
+.swatch code { font-size:13px; }
+/* demos */
+.demo-grid { display:grid; gap:20px; grid-template-columns:minmax(0,1fr); }
+@media (min-width:760px) { .demo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.demo-card .motif { width:76px; }
+.demo-card .motif svg { width:100%; height:auto; display:block; }
+.price { font-variant-numeric:tabular-nums; font-weight:700; }
+footer { margin-top:56px; text-align:center; }
+code { background:var(--ta-cream); padding:1px 6px; border-radius:4px; }
+pre { background:var(--ta-cobalt-deep); color:var(--ta-ivory); padding:16px; border-radius:4px; overflow-x:auto; }
+pre code { background:none; color:inherit; padding:0; }
+</style>
+</head>
+<body>
+<div class="fringe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Jhalar scallop fringe motif">
+  <!-- Original hand-coded motif. Repeat horizontally along one panel edge. -->
+  <rect width="240" height="14" fill="#033D22"/>
+  <g>
+    <path d="M0 14 A20 20 0 0 0 40 14 Z" fill="#C1272D"/>
+    <path d="M40 14 A20 20 0 0 0 80 14 Z" fill="#F5A800"/>
+    <path d="M80 14 A20 20 0 0 0 120 14 Z" fill="#046A38"/>
+    <path d="M120 14 A20 20 0 0 0 160 14 Z" fill="#1B3FA0"/>
+    <path d="M160 14 A20 20 0 0 0 200 14 Z" fill="#D6336C"/>
+    <path d="M200 14 A20 20 0 0 0 240 14 Z" fill="#0E7C86"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="20" cy="24" r="3.5"/><circle cx="60" cy="24" r="3.5"/><circle cx="100" cy="24" r="3.5"/>
+    <circle cx="140" cy="24" r="3.5"/><circle cx="180" cy="24" r="3.5"/><circle cx="220" cy="24" r="3.5"/>
+  </g>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M20 34 L20 48"/><path d="M60 34 L60 48"/><path d="M100 34 L100 48"/>
+    <path d="M140 34 L140 48"/><path d="M180 34 L180 48"/><path d="M220 34 L220 48"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="20" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="100" cy="52" r="4"/>
+    <circle cx="140" cy="52" r="4"/><circle cx="180" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+  </g>
+</svg>
+</div>
+<div class="wrap">
+
+<header class="hero ta-panel ta-panel--framed ta-ground-deep">
+  <div class="motif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Peacock motif">
+  <!-- Original hand-coded motif. Flat palette colors, hard edges. -->
+  <g fill="#046A38">
+    <path d="M100 190 L30 60 Q100 10 170 60 Z"/>
+  </g>
+  <g>
+    <circle cx="55" cy="70" r="13" fill="#1B3FA0"/><circle cx="55" cy="70" r="7" fill="#0E7C86"/><circle cx="55" cy="70" r="3.5" fill="#F5A800"/>
+    <circle cx="100" cy="48" r="14" fill="#1B3FA0"/><circle cx="100" cy="48" r="8" fill="#0E7C86"/><circle cx="100" cy="48" r="4" fill="#F5A800"/>
+    <circle cx="145" cy="70" r="13" fill="#1B3FA0"/><circle cx="145" cy="70" r="7" fill="#0E7C86"/><circle cx="145" cy="70" r="3.5" fill="#F5A800"/>
+    <circle cx="72" cy="105" r="11" fill="#C1272D"/><circle cx="72" cy="105" r="5.5" fill="#F5A800"/>
+    <circle cx="128" cy="105" r="11" fill="#C1272D"/><circle cx="128" cy="105" r="5.5" fill="#F5A800"/>
+  </g>
+  <path d="M100 190 Q88 150 92 118 Q94 100 104 92 L118 84 L106 78 Q100 70 100 60" fill="none" stroke="#122A6B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="100" cy="54" r="9" fill="#1B3FA0"/>
+  <path d="M108 52 L124 56 L108 60 Z" fill="#F5A800"/>
+  <circle cx="103" cy="52" r="2.4" fill="#FFF6E0"/>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M96 46 L90 34"/><path d="M100 45 L100 32"/><path d="M104 46 L110 34"/>
+  </g>
+  <g fill="#D6336C"><circle cx="90" cy="32" r="3.4"/><circle cx="100" cy="30" r="3.4"/><circle cx="110" cy="32" r="3.4"/></g>
+</svg>
+</div>
+  <h1 class="ta-display ta-sign">TruckArt</h1>
+  <p class="lede" style="margin:0 auto">Pakistani truck art (phool-patti) — Pakistan's finest vernacular art — as a design system your AI agent can read. Palette, panel frames, jhalar borders, motifs, painted-sign type. Three intensity levels, pre-checked contrast.</p>
+  <p><a class="ta-btn" href="#levels">See the levels</a> <a class="ta-btn ta-btn--cobalt" href="#palette">Palette</a></p>
+</header>
+
+<section id="levels">
+  <h2 class="ta-display">Intensity levels</h2>
+  <p>One level per page. Default is <strong>accent-only</strong> — identity without a costume. Switch and watch the same panel change:</p>
+  <div class="switcher" role="group" aria-label="Intensity level">
+    <button data-set="accent-only" aria-pressed="true">Accent-only</button>
+    <button data-set="modern-desi" aria-pressed="false">Modern-desi</button>
+    <button data-set="full-truck" aria-pressed="false">Full-truck</button>
+  </div>
+  <div id="demo" data-level="accent-only">
+    <div class="fringe extra"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Jhalar scallop fringe motif">
+  <!-- Original hand-coded motif. Repeat horizontally along one panel edge. -->
+  <rect width="240" height="14" fill="#033D22"/>
+  <g>
+    <path d="M0 14 A20 20 0 0 0 40 14 Z" fill="#C1272D"/>
+    <path d="M40 14 A20 20 0 0 0 80 14 Z" fill="#F5A800"/>
+    <path d="M80 14 A20 20 0 0 0 120 14 Z" fill="#046A38"/>
+    <path d="M120 14 A20 20 0 0 0 160 14 Z" fill="#1B3FA0"/>
+    <path d="M160 14 A20 20 0 0 0 200 14 Z" fill="#D6336C"/>
+    <path d="M200 14 A20 20 0 0 0 240 14 Z" fill="#0E7C86"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="20" cy="24" r="3.5"/><circle cx="60" cy="24" r="3.5"/><circle cx="100" cy="24" r="3.5"/>
+    <circle cx="140" cy="24" r="3.5"/><circle cx="180" cy="24" r="3.5"/><circle cx="220" cy="24" r="3.5"/>
+  </g>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M20 34 L20 48"/><path d="M60 34 L60 48"/><path d="M100 34 L100 48"/>
+    <path d="M140 34 L140 48"/><path d="M180 34 L180 48"/><path d="M220 34 L220 48"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="20" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="100" cy="52" r="4"/>
+    <circle cx="140" cy="52" r="4"/><circle cx="180" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+  </g>
+</svg>
+</div>
+    <div class="demo-panel">
+      <div class="demo-motif extra"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sun medallion motif">
+  <!-- Original hand-coded motif. -->
+  <g fill="#F5A800">
+    <path d="M100 4 L112 40 L88 40 Z"/><path d="M100 196 L112 160 L88 160 Z"/>
+    <path d="M4 100 L40 88 L40 112 Z"/><path d="M196 100 L160 88 L160 112 Z"/>
+    <path d="M32 32 L62 52 L46 68 Z"/><path d="M168 32 L138 52 L154 68 Z"/>
+    <path d="M32 168 L62 148 L46 132 Z"/><path d="M168 168 L138 148 L154 132 Z"/>
+  </g>
+  <circle cx="100" cy="100" r="62" fill="#C1272D"/>
+  <circle cx="100" cy="100" r="50" fill="#F5A800"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#FFF6E0" stroke-width="3" stroke-dasharray="6 7"/>
+  <circle cx="100" cy="100" r="34" fill="#046A38"/>
+  <path d="M100 78 L108 94 L124 96 L112 106 L116 122 L100 114 L84 122 L88 106 L76 96 L92 94 Z" fill="#FFF6E0"/>
+</svg>
+</div>
+      <h3 class="ta-display" style="font-size:30px;margin:6px 0">Chai Dhaba</h3>
+      <p style="max-width:55ch">Doodh patti, bun kebab, aur doston ki mehfil. Open till late, every single night.</p>
+      <p><span class="ta-badge">Chai Rs. 80</span> <a class="ta-btn" href="#demos">Order now</a></p>
+      <p class="extra-mid extra">Modern-desi and full-truck add colored grounds, fringe, and motifs. Accent-only keeps one border, one badge, the palette.</p>
+    </div>
+    <div class="fringe extra" style="transform:scaleY(-1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Jhalar scallop fringe motif">
+  <!-- Original hand-coded motif. Repeat horizontally along one panel edge. -->
+  <rect width="240" height="14" fill="#033D22"/>
+  <g>
+    <path d="M0 14 A20 20 0 0 0 40 14 Z" fill="#C1272D"/>
+    <path d="M40 14 A20 20 0 0 0 80 14 Z" fill="#F5A800"/>
+    <path d="M80 14 A20 20 0 0 0 120 14 Z" fill="#046A38"/>
+    <path d="M120 14 A20 20 0 0 0 160 14 Z" fill="#1B3FA0"/>
+    <path d="M160 14 A20 20 0 0 0 200 14 Z" fill="#D6336C"/>
+    <path d="M200 14 A20 20 0 0 0 240 14 Z" fill="#0E7C86"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="20" cy="24" r="3.5"/><circle cx="60" cy="24" r="3.5"/><circle cx="100" cy="24" r="3.5"/>
+    <circle cx="140" cy="24" r="3.5"/><circle cx="180" cy="24" r="3.5"/><circle cx="220" cy="24" r="3.5"/>
+  </g>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M20 34 L20 48"/><path d="M60 34 L60 48"/><path d="M100 34 L100 48"/>
+    <path d="M140 34 L140 48"/><path d="M180 34 L180 48"/><path d="M220 34 L220 48"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="20" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="100" cy="52" r="4"/>
+    <circle cx="140" cy="52" r="4"/><circle cx="180" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+  </g>
+</svg>
+</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="ta-display">Before / after</h2>
+  <p>Same prompt — <em>"build a landing page for a chai dhaba"</em> — without and with TruckArt's DESIGN.md.</p>
+  <div class="ba">
+    <div>
+      <span class="tag">Default AI</span>
+      <div class="slop">
+        <h3>Welcome to Chai Dhaba</h3>
+        <p>Experience the finest tea in town. Fresh, delicious, and made with love every day.</p>
+        <a class="cta" href="#demos">Get Started</a>
+      </div>
+    </div>
+    <div>
+      <span class="tag">With TruckArt</span>
+      <div class="fringe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Jhalar scallop fringe motif">
+  <!-- Original hand-coded motif. Repeat horizontally along one panel edge. -->
+  <rect width="240" height="14" fill="#033D22"/>
+  <g>
+    <path d="M0 14 A20 20 0 0 0 40 14 Z" fill="#C1272D"/>
+    <path d="M40 14 A20 20 0 0 0 80 14 Z" fill="#F5A800"/>
+    <path d="M80 14 A20 20 0 0 0 120 14 Z" fill="#046A38"/>
+    <path d="M120 14 A20 20 0 0 0 160 14 Z" fill="#1B3FA0"/>
+    <path d="M160 14 A20 20 0 0 0 200 14 Z" fill="#D6336C"/>
+    <path d="M200 14 A20 20 0 0 0 240 14 Z" fill="#0E7C86"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="20" cy="24" r="3.5"/><circle cx="60" cy="24" r="3.5"/><circle cx="100" cy="24" r="3.5"/>
+    <circle cx="140" cy="24" r="3.5"/><circle cx="180" cy="24" r="3.5"/><circle cx="220" cy="24" r="3.5"/>
+  </g>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M20 34 L20 48"/><path d="M60 34 L60 48"/><path d="M100 34 L100 48"/>
+    <path d="M140 34 L140 48"/><path d="M180 34 L180 48"/><path d="M220 34 L220 48"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="20" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="100" cy="52" r="4"/>
+    <circle cx="140" cy="52" r="4"/><circle cx="180" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+  </g>
+</svg>
+</div>
+      <div class="ta-panel ta-ground-emerald" style="border-radius:0">
+        <h3 class="ta-display ta-sign" style="font-size:30px;margin:4px 0">Chai Dhaba</h3>
+        <p>Doodh patti ubalti hui, bun kebab garam. Aao, baitho, chai piyo.</p>
+        <p><span class="ta-medallion">Chai<br>Rs. 80</span> <a class="ta-btn" href="#demos">Menu dekho</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="palette">
+  <h2 class="ta-display">Palette</h2>
+  <p>Click a swatch to copy its hex. Text pairs are pre-checked in DESIGN.md — marigold is a ground or display accent, never body text on light.</p>
+  <div class="swatches"><button class="swatch" data-hex="#046A38" title="Copy #046A38"><span class="chip" style="background:#046A38"></span>Emerald<code>#046A38</code></button><button class="swatch" data-hex="#033D22" title="Copy #033D22"><span class="chip" style="background:#033D22"></span>Emerald deep<code>#033D22</code></button><button class="swatch" data-hex="#1B3FA0" title="Copy #1B3FA0"><span class="chip" style="background:#1B3FA0"></span>Cobalt<code>#1B3FA0</code></button><button class="swatch" data-hex="#122A6B" title="Copy #122A6B"><span class="chip" style="background:#122A6B"></span>Cobalt deep<code>#122A6B</code></button><button class="swatch" data-hex="#F5A800" title="Copy #F5A800"><span class="chip" style="background:#F5A800"></span>Marigold<code>#F5A800</code></button><button class="swatch" data-hex="#FFC94D" title="Copy #FFC94D"><span class="chip" style="background:#FFC94D"></span>Marigold soft<code>#FFC94D</code></button><button class="swatch" data-hex="#C1272D" title="Copy #C1272D"><span class="chip" style="background:#C1272D"></span>Crimson<code>#C1272D</code></button><button class="swatch" data-hex="#0E7C86" title="Copy #0E7C86"><span class="chip" style="background:#0E7C86"></span>Turquoise<code>#0E7C86</code></button><button class="swatch" data-hex="#D6336C" title="Copy #D6336C"><span class="chip" style="background:#D6336C"></span>Rose<code>#D6336C</code></button><button class="swatch" data-hex="#FFF6E0" title="Copy #FFF6E0"><span class="chip" style="background:#FFF6E0"></span>Ivory<code>#FFF6E0</code></button><button class="swatch" data-hex="#FBEFD2" title="Copy #FBEFD2"><span class="chip" style="background:#FBEFD2"></span>Cream<code>#FBEFD2</code></button><button class="swatch" data-hex="#1E1A14" title="Copy #1E1A14"><span class="chip" style="background:#1E1A14"></span>Ink<code>#1E1A14</code></button><button class="swatch" data-hex="#D9E2EC" title="Copy #D9E2EC"><span class="chip" style="background:#D9E2EC"></span>Mirror<code>#D9E2EC</code></button></div>
+  <p id="copied" aria-live="polite"></p>
+</section>
+
+<section id="demos">
+  <h2 class="ta-display">Three real businesses</h2>
+  <div class="demo-grid">
+    <article class="ta-panel ta-ground-cream demo-card">
+      <div class="motif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Rose phool motif">
+  <!-- Original hand-coded motif. -->
+  <g fill="#046A38">
+    <path d="M100 118 Q60 150 34 138 Q52 108 92 106 Z"/>
+    <path d="M100 118 Q140 150 166 138 Q148 108 108 106 Z"/>
+    <path d="M96 120 Q100 160 92 186 L108 186 Q100 160 104 120 Z"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="100" cy="58" r="34"/>
+    <circle cx="70" cy="78" r="24"/>
+    <circle cx="130" cy="78" r="24"/>
+    <circle cx="100" cy="96" r="24"/>
+  </g>
+  <circle cx="100" cy="76" r="26" fill="#D6336C"/>
+  <path d="M84 76 a16 16 0 1 1 16 16 a10 10 0 1 0 -10 -10 a5 5 0 1 1 5 5" fill="none" stroke="#FFF6E0" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#F5A800"><circle cx="52" cy="52" r="5"/><circle cx="148" cy="52" r="5"/><circle cx="100" cy="24" r="5"/></g>
+</svg>
+</div>
+      <h3 class="ta-display">Dhaba Menu</h3>
+      <p>Doodh patti <span class="price">Rs. 80</span><br>Bun kebab <span class="price">Rs. 150</span><br>Anda paratha <span class="price">Rs. 220</span></p>
+      <a class="ta-btn ta-btn--emerald" href="#demos">Full menu</a>
+    </article>
+    <article class="ta-panel ta-ground-cobalt demo-card">
+      <div class="motif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Paisley motif">
+  <!-- Original hand-coded motif. -->
+  <path d="M118 18 Q168 52 158 112 Q150 164 96 176 Q44 186 34 134 Q26 92 62 72 Q92 56 104 82 Q114 104 94 112 Q78 118 74 102" fill="#1B3FA0"/>
+  <path d="M112 42 Q146 66 138 108 Q132 146 96 154 Q58 162 50 126 Q44 96 70 82 Q90 72 96 88" fill="none" stroke="#F5A800" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#FFF6E0">
+    <circle cx="126" cy="72" r="5"/><circle cx="134" cy="102" r="5"/><circle cx="118" cy="132" r="5"/>
+    <circle cx="88" cy="146" r="5"/><circle cx="60" cy="128" r="5"/><circle cx="56" cy="98" r="5"/>
+  </g>
+  <circle cx="92" cy="104" r="12" fill="#C1272D"/>
+  <circle cx="92" cy="104" r="5.5" fill="#F5A800"/>
+</svg>
+</div>
+      <h3 class="ta-display ta-sign--cobalt">Mehndi by Ayesha</h3>
+      <p>Bridal mehndi, eid bookings, home service across Lahore. Dates for this season are open.</p>
+      <a class="ta-btn" href="#demos">Book a date</a>
+    </article>
+    <article class="ta-panel ta-ground-marigold demo-card">
+      <div class="motif"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mirror mosaic diamond motif">
+  <!-- Original hand-coded motif. Tileable diamond lattice. -->
+  <rect width="200" height="200" fill="#122A6B"/>
+  <g>
+    <path d="M50 10 L90 50 L50 90 L10 50 Z" fill="#D9E2EC"/>
+    <path d="M150 10 L190 50 L150 90 L110 50 Z" fill="#0E7C86"/>
+    <path d="M50 110 L90 150 L50 190 L10 150 Z" fill="#F5A800"/>
+    <path d="M150 110 L190 150 L150 190 L110 150 Z" fill="#D9E2EC"/>
+    <path d="M100 60 L140 100 L100 140 L60 100 Z" fill="#C1272D"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="50" cy="50" r="6"/><circle cx="150" cy="50" r="6"/>
+    <circle cx="50" cy="150" r="6"/><circle cx="150" cy="150" r="6"/>
+    <circle cx="100" cy="100" r="7"/>
+  </g>
+  <g stroke="#122A6B" stroke-width="3">
+    <path d="M50 10 L90 50 L50 90 L10 50 Z" fill="none"/>
+    <path d="M150 10 L190 50 L150 90 L110 50 Z" fill="none"/>
+    <path d="M50 110 L90 150 L50 190 L10 150 Z" fill="none"/>
+    <path d="M150 110 L190 150 L150 190 L110 150 Z" fill="none"/>
+    <path d="M100 60 L140 100 L100 140 L60 100 Z" fill="none"/>
+  </g>
+</svg>
+</div>
+      <h3 class="ta-display">Truck Booking</h3>
+      <p>Karachi to Lahore, full load or shared. Painted trucks, tracked routes, fair rates.</p>
+      <a class="ta-btn ta-btn--cobalt" href="#demos">Get a quote</a>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="ta-display">Use it</h2>
+  <p>Drop <code>DESIGN.md</code> into your project and tell your agent <em>"Follow DESIGN.md."</em> Or link the CSS directly:</p>
+  <pre><code>&lt;link rel="stylesheet" href="truckart.css"&gt;
+&lt;section class="ta-panel ta-ground-emerald"&gt;
+  &lt;h2 class="ta-display ta-sign"&gt;Chai Dhaba&lt;/h2&gt;
+  &lt;a class="ta-btn" href="#"&gt;Menu dekho&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+  <div class="ta-divider"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Rose phool motif">
+  <!-- Original hand-coded motif. -->
+  <g fill="#046A38">
+    <path d="M100 118 Q60 150 34 138 Q52 108 92 106 Z"/>
+    <path d="M100 118 Q140 150 166 138 Q148 108 108 106 Z"/>
+    <path d="M96 120 Q100 160 92 186 L108 186 Q100 160 104 120 Z"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="100" cy="58" r="34"/>
+    <circle cx="70" cy="78" r="24"/>
+    <circle cx="130" cy="78" r="24"/>
+    <circle cx="100" cy="96" r="24"/>
+  </g>
+  <circle cx="100" cy="76" r="26" fill="#D6336C"/>
+  <path d="M84 76 a16 16 0 1 1 16 16 a10 10 0 1 0 -10 -10 a5 5 0 1 1 5 5" fill="none" stroke="#FFF6E0" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#F5A800"><circle cx="52" cy="52" r="5"/><circle cx="148" cy="52" r="5"/><circle cx="100" cy="24" r="5"/></g>
+</svg>
+</div>
+  <p>Motifs live in <code>motifs/</code> as original hand-coded SVG: peacock, rose, paisley, sun medallion, mirror mosaic, jhalar fringe.</p>
+</section>
+
+<footer>
+  <div class="fringe" style="transform:scaleY(-1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Jhalar scallop fringe motif">
+  <!-- Original hand-coded motif. Repeat horizontally along one panel edge. -->
+  <rect width="240" height="14" fill="#033D22"/>
+  <g>
+    <path d="M0 14 A20 20 0 0 0 40 14 Z" fill="#C1272D"/>
+    <path d="M40 14 A20 20 0 0 0 80 14 Z" fill="#F5A800"/>
+    <path d="M80 14 A20 20 0 0 0 120 14 Z" fill="#046A38"/>
+    <path d="M120 14 A20 20 0 0 0 160 14 Z" fill="#1B3FA0"/>
+    <path d="M160 14 A20 20 0 0 0 200 14 Z" fill="#D6336C"/>
+    <path d="M200 14 A20 20 0 0 0 240 14 Z" fill="#0E7C86"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="20" cy="24" r="3.5"/><circle cx="60" cy="24" r="3.5"/><circle cx="100" cy="24" r="3.5"/>
+    <circle cx="140" cy="24" r="3.5"/><circle cx="180" cy="24" r="3.5"/><circle cx="220" cy="24" r="3.5"/>
+  </g>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M20 34 L20 48"/><path d="M60 34 L60 48"/><path d="M100 34 L100 48"/>
+    <path d="M140 34 L140 48"/><path d="M180 34 L180 48"/><path d="M220 34 L220 48"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="20" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="100" cy="52" r="4"/>
+    <circle cx="140" cy="52" r="4"/><circle cx="180" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+  </g>
+</svg>
+</div>
+  <p><strong>TruckArt</strong> — design language inspired by Pakistan's truck-art painters (phool-patti), whose moving galleries taught a whole country what color can do. MIT.</p>
+</footer>
+
+</div>
+<script>
+var demo = document.getElementById('demo');
+document.querySelectorAll('.switcher button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    demo.setAttribute('data-level', btn.getAttribute('data-set'));
+    document.querySelectorAll('.switcher button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+  });
+});
+var copied = document.getElementById('copied');
+document.querySelectorAll('.swatch').forEach(function (sw) {
+  sw.addEventListener('click', function () {
+    var hex = sw.getAttribute('data-hex');
+    if (navigator.clipboard) navigator.clipboard.writeText(hex);
+    copied.textContent = 'Copied ' + hex;
+  });
+});
+</script>
+</body>
+</html>
