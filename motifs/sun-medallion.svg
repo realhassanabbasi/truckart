@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sun medallion motif">
+  <!-- Original hand-coded motif. -->
+  <g fill="#F5A800">
+    <path d="M100 4 L112 40 L88 40 Z"/><path d="M100 196 L112 160 L88 160 Z"/>
+    <path d="M4 100 L40 88 L40 112 Z"/><path d="M196 100 L160 88 L160 112 Z"/>
+    <path d="M32 32 L62 52 L46 68 Z"/><path d="M168 32 L138 52 L154 68 Z"/>
+    <path d="M32 168 L62 148 L46 132 Z"/><path d="M168 168 L138 148 L154 132 Z"/>
+  </g>
+  <circle cx="100" cy="100" r="62" fill="#C1272D"/>
+  <circle cx="100" cy="100" r="50" fill="#F5A800"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#FFF6E0" stroke-width="3" stroke-dasharray="6 7"/>
+  <circle cx="100" cy="100" r="34" fill="#046A38"/>
+  <path d="M100 78 L108 94 L124 96 L112 106 L116 122 L100 114 L84 122 L88 106 L76 96 L92 94 Z" fill="#FFF6E0"/>
+</svg>
