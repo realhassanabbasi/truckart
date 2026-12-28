@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Peacock motif">
+  <!-- Original hand-coded motif. Flat palette colors, hard edges. -->
+  <g fill="#046A38">
+    <path d="M100 190 L30 60 Q100 10 170 60 Z"/>
+  </g>
+  <g>
+    <circle cx="55" cy="70" r="13" fill="#1B3FA0"/><circle cx="55" cy="70" r="7" fill="#0E7C86"/><circle cx="55" cy="70" r="3.5" fill="#F5A800"/>
+    <circle cx="100" cy="48" r="14" fill="#1B3FA0"/><circle cx="100" cy="48" r="8" fill="#0E7C86"/><circle cx="100" cy="48" r="4" fill="#F5A800"/>
+    <circle cx="145" cy="70" r="13" fill="#1B3FA0"/><circle cx="145" cy="70" r="7" fill="#0E7C86"/><circle cx="145" cy="70" r="3.5" fill="#F5A800"/>
+    <circle cx="72" cy="105" r="11" fill="#C1272D"/><circle cx="72" cy="105" r="5.5" fill="#F5A800"/>
+    <circle cx="128" cy="105" r="11" fill="#C1272D"/><circle cx="128" cy="105" r="5.5" fill="#F5A800"/>
+  </g>
+  <path d="M100 190 Q88 150 92 118 Q94 100 104 92 L118 84 L106 78 Q100 70 100 60" fill="none" stroke="#122A6B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="100" cy="54" r="9" fill="#1B3FA0"/>
+  <path d="M108 52 L124 56 L108 60 Z" fill="#F5A800"/>
+  <circle cx="103" cy="52" r="2.4" fill="#FFF6E0"/>
+  <g stroke="#F5A800" stroke-width="2.5" stroke-linecap="round">
+    <path d="M96 46 L90 34"/><path d="M100 45 L100 32"/><path d="M104 46 L110 34"/>
+  </g>
+  <g fill="#D6336C"><circle cx="90" cy="32" r="3.4"/><circle cx="100" cy="30" r="3.4"/><circle cx="110" cy="32" r="3.4"/></g>
+</svg>
