@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Paisley motif">
+  <!-- Original hand-coded motif. -->
+  <path d="M118 18 Q168 52 158 112 Q150 164 96 176 Q44 186 34 134 Q26 92 62 72 Q92 56 104 82 Q114 104 94 112 Q78 118 74 102" fill="#1B3FA0"/>
+  <path d="M112 42 Q146 66 138 108 Q132 146 96 154 Q58 162 50 126 Q44 96 70 82 Q90 72 96 88" fill="none" stroke="#F5A800" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#FFF6E0">
+    <circle cx="126" cy="72" r="5"/><circle cx="134" cy="102" r="5"/><circle cx="118" cy="132" r="5"/>
+    <circle cx="88" cy="146" r="5"/><circle cx="60" cy="128" r="5"/><circle cx="56" cy="98" r="5"/>
+  </g>
+  <circle cx="92" cy="104" r="12" fill="#C1272D"/>
+  <circle cx="92" cy="104" r="5.5" fill="#F5A800"/>
+</svg>
