@@ -1,0 +1,181 @@
+/* TruckArt v0.1.0 — Pakistani truck art (phool-patti) design tokens + utilities.
+   Zero dependencies. MIT. System: DESIGN.md. Skill: SKILL.md.
+   Default intensity: accent-only. Ornament never behind body text. */
+
+:root {
+  /* Palette */
+  --ta-emerald: #046A38;
+  --ta-emerald-deep: #033D22;
+  --ta-cobalt: #1B3FA0;
+  --ta-cobalt-deep: #122A6B;
+  --ta-marigold: #F5A800;
+  --ta-marigold-soft: #FFC94D;
+  --ta-crimson: #C1272D;
+  --ta-turquoise: #0E7C86;
+  --ta-rose: #D6336C;
+  --ta-ivory: #FFF6E0;
+  --ta-cream: #FBEFD2;
+  --ta-ink: #1E1A14;
+  --ta-mirror: #D9E2EC;
+
+  /* Type */
+  --ta-font-display: "Archivo Black", "Bebas Neue", "Arial Narrow Bold", sans-serif;
+  --ta-font-body: "Inter", "Public Sans", system-ui, sans-serif;
+
+  /* Frame system */
+  --ta-frame: 3px;
+  --ta-frame-thin: 2px;
+  --ta-radius: 4px;
+  --ta-space: 8px;
+}
+
+/* ---------- Grounds (pre-checked text pairs only, DESIGN.md §4) ---------- */
+.ta-ground-ivory   { background: var(--ta-ivory);        color: var(--ta-ink); }
+.ta-ground-cream   { background: var(--ta-cream);        color: var(--ta-ink); }
+.ta-ground-emerald { background: var(--ta-emerald);      color: var(--ta-ivory); }
+.ta-ground-deep    { background: var(--ta-emerald-deep); color: var(--ta-ivory); }
+.ta-ground-cobalt  { background: var(--ta-cobalt);       color: var(--ta-ivory); }
+.ta-ground-cobalt-deep { background: var(--ta-cobalt-deep); color: var(--ta-ivory); }
+.ta-ground-marigold { background: var(--ta-marigold);    color: var(--ta-ink); }
+.ta-ground-crimson { background: var(--ta-crimson);      color: var(--ta-ivory); }
+.ta-ground-turquoise { background: var(--ta-turquoise);  color: var(--ta-ivory); }
+
+/* ---------- Panel: the truck-side unit ---------- */
+.ta-panel {
+  border: var(--ta-frame) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  padding: calc(var(--ta-space) * 4);
+  position: relative;
+}
+.ta-panel--framed { box-shadow: inset 0 0 0 2px var(--ta-mirror), inset 0 0 0 8px transparent; }
+.ta-panel--emerald { border-color: var(--ta-emerald-deep); }
+.ta-panel--cobalt  { border-color: var(--ta-cobalt-deep); }
+.ta-panel--marigold { border-color: var(--ta-crimson); }
+
+/* ---------- Jhalar fringe border (one edge per panel) ---------- */
+.ta-jhalar {
+  height: 18px;
+  background:
+    radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-crimson) 13px);
+  background-size: 20px 18px;
+  background-repeat: repeat-x;
+}
+.ta-jhalar--emerald { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-emerald) 13px); }
+.ta-jhalar--cobalt  { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-cobalt) 13px); }
+.ta-jhalar--marigold { background-image: radial-gradient(circle at 10px -4px, transparent 12px, var(--ta-marigold) 13px); }
+.ta-jhalar--flip { transform: scaleY(-1); }
+
+/* Stripe border: painted banding */
+.ta-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ta-crimson) 0 24px,
+    var(--ta-marigold) 24px 48px,
+    var(--ta-emerald) 48px 72px,
+    var(--ta-cobalt) 72px 96px
+  );
+}
+
+/* ---------- Typography ---------- */
+.ta-display {
+  font-family: var(--ta-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+.ta-sign { text-shadow: 2px 2px 0 var(--ta-crimson); }
+.ta-sign--cobalt { text-shadow: 2px 2px 0 var(--ta-cobalt-deep); }
+.ta-body { font-family: var(--ta-font-body); font-size: 16px; line-height: 1.6; }
+.ta-display-accent { color: var(--ta-marigold-soft); } /* deep grounds only */
+
+/* ---------- Buttons & badges ---------- */
+.ta-btn {
+  display: inline-block;
+  font-family: var(--ta-font-body);
+  font-weight: 700;
+  padding: 12px 22px;
+  border: var(--ta-frame-thin) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ta-btn--emerald { background: var(--ta-emerald); color: var(--ta-ivory); border-color: var(--ta-emerald-deep); }
+.ta-btn--cobalt  { background: var(--ta-cobalt);  color: var(--ta-ivory); border-color: var(--ta-cobalt-deep); }
+
+.ta-badge {
+  display: inline-block;
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  border: var(--ta-frame-thin) solid var(--ta-ink);
+  border-radius: var(--ta-radius);
+  padding: 2px 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Medallion: circular stamp for price / rating / since */
+.ta-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--ta-marigold);
+  color: var(--ta-ink);
+  border: var(--ta-frame) solid var(--ta-crimson);
+  outline: 2px dashed var(--ta-crimson);
+  outline-offset: -10px;
+  font-family: var(--ta-font-display);
+  text-transform: uppercase;
+  line-height: 1.1;
+  padding: 12px;
+}
+
+/* ---------- Cards & dividers ---------- */
+.ta-card {
+  background: var(--ta-cream);
+  color: var(--ta-ink);
+  border: var(--ta-frame-thin) solid var(--ta-emerald-deep);
+  border-radius: var(--ta-radius);
+  padding: calc(var(--ta-space) * 3);
+}
+/* Mirror-mosaic edge strip */
+.ta-mosaic-edge {
+  border-top: 12px solid transparent;
+  border-image: repeating-linear-gradient(
+    45deg,
+    var(--ta-mirror) 0 8px,
+    var(--ta-turquoise) 8px 16px,
+    var(--ta-cobalt) 16px 24px,
+    var(--ta-marigold) 24px 32px
+  ) 12;
+}
+
+.ta-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: calc(var(--ta-space) * 4) 0;
+}
+.ta-divider::before,
+.ta-divider::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: var(--ta-crimson);
+  box-shadow: 0 5px 0 var(--ta-marigold);
+}
+.ta-divider img, .ta-divider svg { width: 40px; height: 40px; flex: none; }
+
+/* ---------- Layout helpers ---------- */
+.ta-grid { display: grid; gap: calc(var(--ta-space) * 3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .ta-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ta-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ta-center { text-align: center; }
