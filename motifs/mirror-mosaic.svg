@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mirror mosaic diamond motif">
+  <!-- Original hand-coded motif. Tileable diamond lattice. -->
+  <rect width="200" height="200" fill="#122A6B"/>
+  <g>
+    <path d="M50 10 L90 50 L50 90 L10 50 Z" fill="#D9E2EC"/>
+    <path d="M150 10 L190 50 L150 90 L110 50 Z" fill="#0E7C86"/>
+    <path d="M50 110 L90 150 L50 190 L10 150 Z" fill="#F5A800"/>
+    <path d="M150 110 L190 150 L150 190 L110 150 Z" fill="#D9E2EC"/>
+    <path d="M100 60 L140 100 L100 140 L60 100 Z" fill="#C1272D"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="50" cy="50" r="6"/><circle cx="150" cy="50" r="6"/>
+    <circle cx="50" cy="150" r="6"/><circle cx="150" cy="150" r="6"/>
+    <circle cx="100" cy="100" r="7"/>
+  </g>
+  <g stroke="#122A6B" stroke-width="3">
+    <path d="M50 10 L90 50 L50 90 L10 50 Z" fill="none"/>
+    <path d="M150 10 L190 50 L150 90 L110 50 Z" fill="none"/>
+    <path d="M50 110 L90 150 L50 190 L10 150 Z" fill="none"/>
+    <path d="M150 110 L190 150 L150 190 L110 150 Z" fill="none"/>
+    <path d="M100 60 L140 100 L100 140 L60 100 Z" fill="none"/>
+  </g>
+</svg>
