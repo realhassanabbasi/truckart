@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Rose phool motif">
+  <!-- Original hand-coded motif. -->
+  <g fill="#046A38">
+    <path d="M100 118 Q60 150 34 138 Q52 108 92 106 Z"/>
+    <path d="M100 118 Q140 150 166 138 Q148 108 108 106 Z"/>
+    <path d="M96 120 Q100 160 92 186 L108 186 Q100 160 104 120 Z"/>
+  </g>
+  <g fill="#C1272D">
+    <circle cx="100" cy="58" r="34"/>
+    <circle cx="70" cy="78" r="24"/>
+    <circle cx="130" cy="78" r="24"/>
+    <circle cx="100" cy="96" r="24"/>
+  </g>
+  <circle cx="100" cy="76" r="26" fill="#D6336C"/>
+  <path d="M84 76 a16 16 0 1 1 16 16 a10 10 0 1 0 -10 -10 a5 5 0 1 1 5 5" fill="none" stroke="#FFF6E0" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#F5A800"><circle cx="52" cy="52" r="5"/><circle cx="148" cy="52" r="5"/><circle cx="100" cy="24" r="5"/></g>
+</svg>
