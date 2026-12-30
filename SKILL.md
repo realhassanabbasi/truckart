@@ -10,7 +10,8 @@ Pakistan's finest vernacular art — hand-painted phool-patti panels, peacocks,
 mirror mosaic, scalloped jhalar fringe — as rules an agent can follow:
 palette, frames, motifs, typography, and hard accessibility guardrails.
 
-Full system: `DESIGN.md` in this repo. Tokens/utilities: `truckart.css`.
+Full system: `DESIGN.md` in this repo. Tokens/utilities: `truckart.css`,
+and the same tokens machine-readable in `tokens.json` (W3C format).
 Motifs: `motifs/*.svg` (original, hand-coded).
 
 ## When to use
