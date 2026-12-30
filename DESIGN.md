@@ -187,5 +187,5 @@ Nothing else changes.
 
 ---
 
-*TruckArt v0.1.0 — MIT. Built with respect for the truck painters of Pakistan,
+*TruckArt v0.2.0 — MIT. Built with respect for the truck painters of Pakistan,
 whose moving galleries taught a whole country what color can do.*
