@@ -1,4 +1,4 @@
-/* TruckArt v0.1.0 — Pakistani truck art (phool-patti) design tokens + utilities.
+/* TruckArt v0.2.0 — Pakistani truck art (phool-patti) design tokens + utilities.
    Zero dependencies. MIT. System: DESIGN.md. Skill: SKILL.md.
    Default intensity: accent-only. Ornament never behind body text. */
 
@@ -104,6 +104,11 @@
 }
 .ta-btn--emerald { background: var(--ta-emerald); color: var(--ta-ivory); border-color: var(--ta-emerald-deep); }
 .ta-btn--cobalt  { background: var(--ta-cobalt);  color: var(--ta-ivory); border-color: var(--ta-cobalt-deep); }
+/* Keyboard focus is a painted frame too — never remove it. */
+.ta-btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--ta-cobalt);
+  outline-offset: 2px;
+}
 
 .ta-badge {
   display: inline-block;
