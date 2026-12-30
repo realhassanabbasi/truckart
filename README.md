@@ -45,6 +45,12 @@ recipes, and anti-slop rules.
 </section>
 ```
 
+**Machine-readable tokens:** `tokens.json` carries the same palette, type
+and frame values in W3C Design Tokens format for Style Dictionary, Figma
+variables, or your own build. `tests/test_truckart.py` (stdlib only) keeps
+`tokens.json`, `truckart.css`, this palette and the DESIGN.md contrast
+table in sync — run `python3 -m unittest discover -s tests`.
+
 Motifs are original hand-coded SVG in `motifs/` — peacock, rose (phool),
 paisley, sun medallion, mirror mosaic, jhalar fringe. Flat palette colors,
 hard edges, no copied art.
@@ -88,7 +94,9 @@ ivory on cobalt 8.61:1, ink on marigold 8.64:1, …). Banned pairs and the
 DESIGN.md        the design system an agent reads (palette, type, panels,
                  motifs, do/don't, misuse rules, agent prompts)
 SKILL.md         installable agent skill (levels, recipes, guardrails)
-truckart.css     tokens + utility classes, zero dependencies
+truckart.css     tokens + utility classes, zero dependencies (v0.2.0)
+tokens.json      same tokens, W3C Design Tokens format
+tests/           sync + contrast + motif quality gate (stdlib unittest)
 motifs/          6 original SVG motifs
 docs/index.html  single-file preview (before/after, switcher, demos)
 ```
